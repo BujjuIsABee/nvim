@@ -94,6 +94,7 @@ vim.keymap.set("n", "gd", function() snacks.picker.lsp_definitions() end)
 vim.keymap.set("n", "gD", function() snacks.picker.lsp_declarations() end)
 vim.keymap.set("n", "gr", function() snacks.picker.lsp_references() end)
 vim.keymap.set("n", "gi", function() snacks.picker.lsp_implementations() end)
+vim.keymap.set("n", "gs", function() snacks.picker.lsp_symbols() end)
 
 vim.api.nvim_create_autocmd('QuitPre', {
     callback = function()
