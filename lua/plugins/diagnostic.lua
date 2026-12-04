@@ -9,7 +9,9 @@ vim.keymap.set("n", "<leader>d", "<cmd>Trouble diagnostics toggle<cr>")
 vim.pack.add { "https://github.com/rachartier/tiny-inline-diagnostic.nvim" }
 
 require("tiny-inline-diagnostic").setup {
-    preset = "powerline",
+    hi = {
+        background = "Normal",
+    },
 }
 
 -- Symbols

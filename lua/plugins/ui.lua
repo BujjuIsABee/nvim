@@ -147,6 +147,16 @@ require("catppuccin").setup {
             PmenuSel = { bg = colors.surface1 },
             DropBarMenuNormalFloat = { bg = colors.surface0 },
             DropBarMenuCurrentContext = { bg = colors.surface1 },
+
+            -- Bufferline
+            BufferLineIndicatorSelected = { fg = colors.blue },
+            BufferLineSeparator = { fg = colors.overlay0 },
+            BufferLineBufferVisible = { fg = colors.overlay0 },
+            BufferLineCloseButton = { fg = colors.overlay0 },
+            BufferLineCloseButtonVisible = { fg = colors.overlay0 },
+
+            -- Window separator
+            WinSeparator = { fg = colors.overlay0 },
         }
     end,
     integrations = {
@@ -203,6 +213,20 @@ require("lualine").setup {
 
 vim.api.nvim_create_autocmd("RecordingEnter", { callback = function() require("lualine").refresh() end })
 vim.api.nvim_create_autocmd("RecordingLeave", { callback = function() require("lualine").refresh() end })
+
+-- Bufferline
+
+vim.pack.add {
+    "https://github.com/akinsho/bufferline.nvim",
+    "https://github.com/nvim-tree/nvim-web-devicons",
+}
+
+require("bufferline").setup {
+    highlights = require("catppuccin.special.bufferline").get_theme(),
+}
+
+vim.keymap.set("n", "<Tab>", "<cmd>BufferLineCycleNext<cr>")
+vim.keymap.set("n", "<S-Tab>", "<cmd>BufferLineCyclePrev<cr>")
 
 -- Dropbar
 vim.pack.add {
