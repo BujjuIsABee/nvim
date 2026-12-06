@@ -36,6 +36,10 @@
       "rev": "edefef779ab08ce1a4a404713e3012b0d202bd35",
       "src": "https://github.com/catppuccin/nvim"
     },
+    "nvim-cokeline": {
+      "rev": "854849e6b853a6ee1f17d62c80ae37435cfb0a3e",
+      "src": "https://github.com/willothy/nvim-cokeline"
+    },
     "nvim-web-devicons": {
       "rev": "55ded669f2adc8bbf486a2f1a4c27e25d67f0e5e",
       "src": "https://github.com/nvim-tree/nvim-web-devicons"

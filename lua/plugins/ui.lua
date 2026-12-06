@@ -148,6 +148,10 @@ require("catppuccin").setup {
             DropBarMenuNormalFloat = { bg = colors.surface0 },
             DropBarMenuCurrentContext = { bg = colors.surface1 },
 
+            -- Cokeline
+            TabLineSel = { fg = colors.surface0, bg = colors.blue },
+            TabLine = { fg = colors.overlay0, bg = "NONE" },
+
             -- Window separator
             WinSeparator = { fg = colors.overlay0 },
         }
@@ -206,6 +210,53 @@ require("lualine").setup {
 
 vim.api.nvim_create_autocmd("RecordingEnter", { callback = function() require("lualine").refresh() end })
 vim.api.nvim_create_autocmd("RecordingLeave", { callback = function() require("lualine").refresh() end })
+
+-- Cokeline
+
+vim.pack.add {
+    "https://github.com/willothy/nvim-cokeline",
+    "https://github.com/nvim-tree/nvim-web-devicons",
+}
+
+local get_hex = require("cokeline.hlgroups").get_hl_attr
+
+require("cokeline").setup {
+    show_if_buffers_are_at_least = 2,
+    components = {
+        {
+            text = function(buffer)
+                return buffer.is_focused and "" or " "
+            end,
+            fg = get_hex("TabLineSel", "bg"),
+            bg = "NONE",
+        },
+        {
+            text = function(buffer)
+                return buffer.devicon.icon
+            end,
+            fg = function(buffer)
+                return buffer.is_focused and get_hex("TabLineSel", "fg") or buffer.devicon.color
+            end,
+        },
+        {
+            text = function(buffer) return buffer.filename .. " " end,
+            bold = function(buffer) return buffer.is_focused end,
+        },
+        {
+            text = function(buffer)
+                return buffer.is_modified and "" or "󰅖"
+            end,
+            on_click = function(_, _, _, _, buffer)
+                buffer:delete()
+            end,
+        },
+        {
+            text = function(buffer) return buffer.is_focused and "" or " " end,
+            fg = get_hex("TabLineSel", "bg"),
+            bg = "NONE",
+        },
+    },
+}
 
 -- Dropbar
 vim.pack.add {
