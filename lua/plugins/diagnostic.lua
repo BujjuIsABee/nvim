@@ -1,7 +1,9 @@
 -- Trouble
 vim.pack.add { "https://github.com/folke/trouble.nvim" }
 
-require("trouble").setup()
+require("trouble").setup {
+    auto_close = true,
+}
 
 vim.keymap.set("n", "<leader>d", "<cmd>Trouble diagnostics toggle<cr>")
 
