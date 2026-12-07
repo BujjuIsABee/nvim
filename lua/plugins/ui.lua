@@ -169,7 +169,7 @@ require("noice").setup {
                 style = "rounded",
             },
             position = {
-                row = 0,
+                row = 2,
             },
         },
     },
