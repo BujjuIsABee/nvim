@@ -1,8 +1,0 @@
--- Leader key
-vim.g.mapleader = " "
-vim.g.maplocalleader = " "
-
--- Keymap
-vim.keymap.set("n", "<leader>sn", "<cmd>set relativenumber!<cr>")
-vim.keymap.set("n", "<leader>sw", "<cmd>set list!<cr>")
-vim.keymap.set("n", "gca", vim.lsp.buf.code_action)

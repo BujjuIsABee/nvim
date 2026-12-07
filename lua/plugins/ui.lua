@@ -1,5 +1,5 @@
 -- Catppuccin
-vim.pack.add { "https://github.com/catppuccin/nvim" }
+vim.pack.add { gh "catppuccin/nvim" }
 
 require("catppuccin").setup {
     transparent_background = true,
@@ -13,28 +13,19 @@ require("catppuccin").setup {
     },
     custom_highlights = function(colors)
         return {
-            -- Line numbers
             LineNr = { fg = colors.blue },
             LineNrAbove = { fg = colors.overlay1 },
             LineNrBelow = { fg = colors.overlay1 },
-
-            -- Whitespace
-            Whitespace = { fg = colors.surface2 },
             SnacksIndent = { fg = colors.overlay0 },
             SnacksIndentScope = { fg = colors.blue },
-
-            -- Context menus
+            Whitespace = { fg = colors.surface2 },
+            WinSeparator = { fg = colors.overlay0 },
+            TabLineSel = { fg = colors.surface0, bg = colors.blue },
+            TabLine = { fg = colors.text, bg = colors.surface2 },
             Pmenu = { bg = colors.surface0 },
             PmenuSel = { bg = colors.surface1 },
             DropBarMenuNormalFloat = { bg = colors.surface0 },
             DropBarMenuCurrentContext = { bg = colors.surface1 },
-
-            -- Cokeline
-            TabLineSel = { fg = colors.surface0, bg = colors.blue },
-            TabLine = { fg = colors.overlay0, bg = "NONE" },
-
-            -- Window separator
-            WinSeparator = { fg = colors.overlay0 },
         }
     end,
     integrations = {
@@ -47,10 +38,78 @@ require("catppuccin").setup {
 
 vim.cmd.colorscheme "catppuccin-mocha"
 
+-- Cokeline
+vim.pack.add {
+    gh "willothy/nvim-cokeline",
+    gh "nvim-tree/nvim-web-devicons",
+}
+
+local get_hex = require("cokeline.hlgroups").get_hl_attr
+
+require("cokeline").setup {
+    show_if_buffers_are_at_least = 2,
+    components = {
+        {
+            text = "",
+            fg = function(buffer)
+                return buffer.is_focused and get_hex("TabLineSel", "bg") or get_hex("TabLine", "bg")
+            end,
+            bg = function(buffer)
+                return buffer.is_first and "NONE" or get_hex("TabLine", "bg")
+            end,
+        },
+        {
+            text = function(buffer)
+                return buffer.devicon.icon
+            end,
+            fg = function(buffer)
+                return buffer.is_focused and get_hex("TabLineSel", "fg") or buffer.devicon.color
+            end,
+        },
+        {
+            text = function(buffer) return buffer.filename .. " " end,
+            bold = function(buffer) return buffer.is_focused end,
+        },
+        {
+            text = function(buffer)
+                return buffer.is_modified and "" or "󰅖"
+            end,
+            on_click = function(_, _, _, _, buffer)
+                Snacks.bufdelete(buffer)
+            end,
+            bg = function(buffer)
+                return buffer.is_focused and get_hex("TabLineSel", "bg") or get_hex("TabLine", "bg")
+            end,
+        },
+        {
+            text = "",
+            fg = function(buffer)
+                return buffer.is_focused and get_hex("TabLineSel", "bg") or get_hex("TabLine", "bg")
+            end,
+            bg = function(buffer)
+                return buffer.is_last and "NONE" or get_hex("TabLine", "bg")
+            end,
+        },
+    },
+}
+
+vim.keymap.set("n", "<Tab>", "<Plug>(cokeline-focus-next)")
+vim.keymap.set("n", "<S-Tab>", "<Plug>(cokeline-focus-prev)")
+vim.keymap.set("n", "<M-Tab>", "<Plug>(cokeline-switch-next)")
+vim.keymap.set("n", "<M-S-Tab>", "<Plug>(cokeline-switch-prev)")
+
+-- Dropbar
+vim.pack.add {
+    gh "Bekaboo/dropbar.nvim",
+    gh "nvim-telescope/telescope-fzf-native.nvim",
+}
+
+require("dropbar").setup()
+
 -- Lualine
 vim.pack.add {
-    "https://github.com/nvim-lualine/lualine.nvim",
-    "https://github.com/nvim-tree/nvim-web-devicons",
+    gh "nvim-lualine/lualine.nvim",
+    gh "nvim-tree/nvim-web-devicons",
 }
 
 require("lualine").setup {
@@ -92,71 +151,10 @@ require("lualine").setup {
 vim.api.nvim_create_autocmd("RecordingEnter", { callback = function() require("lualine").refresh() end })
 vim.api.nvim_create_autocmd("RecordingLeave", { callback = function() require("lualine").refresh() end })
 
--- Cokeline
-vim.pack.add {
-    "https://github.com/willothy/nvim-cokeline",
-    "https://github.com/nvim-tree/nvim-web-devicons",
-}
-
-local get_hex = require("cokeline.hlgroups").get_hl_attr
-
-require("cokeline").setup {
-    show_if_buffers_are_at_least = 2,
-    components = {
-        {
-            text = function(buffer)
-                return buffer.is_focused and "" or " "
-            end,
-            fg = get_hex("TabLineSel", "bg"),
-            bg = "NONE",
-        },
-        {
-            text = function(buffer)
-                return buffer.devicon.icon
-            end,
-            fg = function(buffer)
-                return buffer.is_focused and get_hex("TabLineSel", "fg") or buffer.devicon.color
-            end,
-        },
-        {
-            text = function(buffer) return buffer.filename .. " " end,
-            bold = function(buffer) return buffer.is_focused end,
-        },
-        {
-            text = function(buffer)
-                return buffer.is_modified and "" or "󰅖"
-            end,
-            on_click = function(_, _, _, _, buffer)
-                require("snacks").bufdelete(buffer)
-            end,
-        },
-        {
-            text = function(buffer)
-                return buffer.is_focused and "" or " "
-            end,
-            fg = get_hex("TabLineSel", "bg"),
-            bg = "NONE",
-        },
-    },
-}
-
-vim.keymap.set("n", "<Tab>", "<Plug>(cokeline-focus-next)")
-vim.keymap.set("n", "<S-Tab>", "<Plug>(cokeline-focus-prev)")
-vim.keymap.set("n", "<M-Tab>", "<Plug>(cokeline-switch-next)")
-vim.keymap.set("n", "<M-S-Tab>", "<Plug>(cokeline-switch-prev)")
-
--- Dropbar
-vim.pack.add {
-    "https://github.com/Bekaboo/dropbar.nvim",
-    "https://github.com/nvim-telescope/telescope-fzf-native.nvim",
-}
-
-require("dropbar").setup()
-
 -- Noice
 vim.pack.add {
-    "https://github.com/folke/noice.nvim",
-    "https://github.com/MunifTanjim/nui.nvim",
+    gh "folke/noice.nvim",
+    gh "MunifTanjim/nui.nvim",
 }
 
 require("noice").setup {
@@ -178,11 +176,11 @@ require("noice").setup {
 }
 
 -- Gitsigns
-vim.pack.add { "https://github.com/lewis6991/gitsigns.nvim" }
+vim.pack.add { gh "lewis6991/gitsigns.nvim" }
 
 require("gitsigns").setup()
 
 -- Marks
-vim.pack.add { "https://github.com/chentoast/marks.nvim" }
+vim.pack.add { gh "chentoast/marks.nvim" }
 
 require("marks").setup()

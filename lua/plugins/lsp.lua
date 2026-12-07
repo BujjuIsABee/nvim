@@ -1,7 +1,7 @@
 -- Blink
 vim.pack.add {
-    "https://github.com/saghen/blink.cmp",
-    "https://github.com/saghen/blink.lib",
+    gh "saghen/blink.cmp",
+    gh "saghen/blink.lib",
 }
 
 local cmp = require "blink.cmp"
@@ -9,7 +9,7 @@ cmp.build():pwait()
 cmp.setup()
 
 -- Conform
-vim.pack.add { "https://github.com/stevearc/conform.nvim" }
+vim.pack.add { gh "stevearc/conform.nvim" }
 
 require("conform").setup {
     formatters_by_ft = {
@@ -27,62 +27,18 @@ require("conform").setup {
     },
 }
 
--- Lua language server
-vim.lsp.config("lua_ls", {
-    on_init = function(client)
-        if client.workspace_folders then
-            local path = client.workspace_folders[1].name
-            if
-                path ~= vim.fn.stdpath "config"
-                and (vim.uv.fs_stat(path .. "/.luarc.json") or vim.uv.fs_stat(path .. "/.luarc.jsonc"))
-            then
-                return
-            end
-        end
+-- Language servers
+vim.pack.add {
+    gh "neovim/nvim-lspconfig",
+    gh "mason-org/mason.nvim",
+}
 
-        client.config.settings.Lua = vim.tbl_deep_extend("force", client.config.settings.Lua, {
-            runtime = {
-                version = "LuaJIT",
-                path = {
-                    "lua/?.lua",
-                    "lua/?/init.lua",
-                },
-            },
-            workspace = {
-                checkThirdParty = false,
-                library = {
-                    vim.env.VIMRUNTIME,
-                    vim.api.nvim_get_runtime_file("lua/lspconfig", false)[1],
-                },
-            },
-        })
-    end,
-
-    cmd = { "lua-language-server" },
-    filetypes = { "lua" },
-    root_markers = {
-        {
-            ".luarc.json",
-            ".luarc.jsonc",
-        },
-        {
-            ".git",
-        },
+require("mason").setup {
+    ui = {
+        border = "rounded",
     },
-    settings = {
-        Lua = {
-            codeLens = {
-                enable = true,
-            },
-            hint = {
-                enable = true,
-                semicolon = "Disable",
-            },
-        },
-    },
-})
+}
 
-vim.lsp.enable "lua_ls"
-
--- Rust language server
-vim.pack.add { "https://github.com/mrcjkb/rustaceanvim" }
+vim.lsp.enable "lua_ls"                   -- Lua
+vim.lsp.enable "kotlin_lsp"               -- Kotlin
+vim.pack.add { gh "mrcjkb/rustaceanvim" } -- Rust

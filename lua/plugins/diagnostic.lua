@@ -1,5 +1,5 @@
 -- Trouble
-vim.pack.add { "https://github.com/folke/trouble.nvim" }
+vim.pack.add { gh "folke/trouble.nvim" }
 
 require("trouble").setup {
     auto_close = true,
@@ -8,13 +8,12 @@ require("trouble").setup {
 vim.keymap.set("n", "<leader>d", "<cmd>Trouble diagnostics toggle<cr>")
 
 -- Tiny Inline Diagnostic
-vim.pack.add { "https://github.com/rachartier/tiny-inline-diagnostic.nvim" }
+vim.pack.add { gh "rachartier/tiny-inline-diagnostic.nvim" }
 
 require("tiny-inline-diagnostic").setup {
     preset = "powerline",
 }
 
--- Symbols
 vim.diagnostic.config {
     virtual_text = false,
     signs = {

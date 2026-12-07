@@ -1,7 +1,6 @@
-vim.pack.add { "https://github.com/folke/snacks.nvim" }
+vim.pack.add { gh "folke/snacks.nvim" }
 
-local snacks = require "snacks"
-snacks.setup {
+require("snacks").setup {
     bufdelete = {},
     dashboard = {
         width = 60,
@@ -30,7 +29,7 @@ snacks.setup {
         formats = {
             icon = function(item)
                 if item.file and item.icon == "file" or item.icon == "directory" then
-                    return snacks.dashboard.icon(item.file, item.icon)
+                    return Snacks.dashboard.icon(item.file, item.icon)
                 end
                 return { item.icon, width = 2, hl = "icon" }
             end,
@@ -79,21 +78,21 @@ snacks.setup {
     terminal = {},
 }
 
-vim.keymap.set("n", "<leader>e", function() snacks.explorer.open() end)
-vim.keymap.set("n", "<leader>t", function() snacks.terminal.toggle() end)
-vim.keymap.set("n", "<leader>x", function() snacks.bufdelete() end)
-vim.keymap.set("n", "<leader>ff", function() snacks.picker.files() end)
-vim.keymap.set("n", "<leader>fg", function() snacks.picker.grep() end)
-vim.keymap.set("n", "<leader>fb", function() snacks.picker.buffers() end)
-vim.keymap.set("n", "<leader>fd", function() snacks.picker.diagnostics() end)
-vim.keymap.set("n", "<leader>gs", function() snacks.picker.git_status() end)
-vim.keymap.set("n", "<leader>gd", function() snacks.picker.git_diff() end)
-vim.keymap.set("n", "<leader>gl", function() snacks.picker.git_log() end)
-vim.keymap.set("n", "gd", function() snacks.picker.lsp_definitions() end)
-vim.keymap.set("n", "gD", function() snacks.picker.lsp_declarations() end)
-vim.keymap.set("n", "gr", function() snacks.picker.lsp_references() end)
-vim.keymap.set("n", "gi", function() snacks.picker.lsp_implementations() end)
-vim.keymap.set("n", "gs", function() snacks.picker.lsp_symbols() end)
+vim.keymap.set("n", "<leader>e", function() Snacks.explorer.open() end)
+vim.keymap.set("n", "<leader>t", function() Snacks.terminal.toggle() end)
+vim.keymap.set("n", "<leader>x", function() Snacks.bufdelete() end)
+vim.keymap.set("n", "<leader>ff", function() Snacks.picker.files() end)
+vim.keymap.set("n", "<leader>fg", function() Snacks.picker.grep() end)
+vim.keymap.set("n", "<leader>fb", function() Snacks.picker.buffers() end)
+vim.keymap.set("n", "<leader>fd", function() Snacks.picker.diagnostics() end)
+vim.keymap.set("n", "<leader>gs", function() Snacks.picker.git_status() end)
+vim.keymap.set("n", "<leader>gd", function() Snacks.picker.git_diff() end)
+vim.keymap.set("n", "<leader>gl", function() Snacks.picker.git_log() end)
+vim.keymap.set("n", "gd", function() Snacks.picker.lsp_definitions() end)
+vim.keymap.set("n", "gD", function() Snacks.picker.lsp_declarations() end)
+vim.keymap.set("n", "gr", function() Snacks.picker.lsp_references() end)
+vim.keymap.set("n", "gi", function() Snacks.picker.lsp_implementations() end)
+vim.keymap.set("n", "gs", function() Snacks.picker.lsp_symbols() end)
 
 vim.api.nvim_create_autocmd('QuitPre', {
     callback = function()
