@@ -21,7 +21,7 @@ require("catppuccin").setup {
             Whitespace = { fg = colors.surface2 },
             WinSeparator = { fg = colors.overlay0 },
             TabLineSel = { fg = colors.surface0, bg = colors.blue },
-            TabLine = { fg = colors.text, bg = colors.surface2 },
+            TabLine = { fg = colors.text, bg = colors.surface0 },
             Pmenu = { bg = colors.surface0 },
             PmenuSel = { bg = colors.surface1 },
             DropBarMenuNormalFloat = { bg = colors.surface0 },
@@ -95,8 +95,8 @@ require("cokeline").setup {
 
 vim.keymap.set("n", "<Tab>", "<Plug>(cokeline-focus-next)")
 vim.keymap.set("n", "<S-Tab>", "<Plug>(cokeline-focus-prev)")
-vim.keymap.set("n", "<M-Tab>", "<Plug>(cokeline-switch-next)")
-vim.keymap.set("n", "<M-S-Tab>", "<Plug>(cokeline-switch-prev)")
+vim.keymap.set("n", "<leader>n", "<Plug>(cokeline-switch-next)")
+vim.keymap.set("n", "<leader>p", "<Plug>(cokeline-switch-prev)")
 
 -- Dropbar
 vim.pack.add {

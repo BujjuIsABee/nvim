@@ -93,7 +93,9 @@ vim.keymap.set("n", "gD", function() Snacks.picker.lsp_declarations() end)
 vim.keymap.set("n", "gr", function() Snacks.picker.lsp_references() end)
 vim.keymap.set("n", "gi", function() Snacks.picker.lsp_implementations() end)
 vim.keymap.set("n", "gs", function() Snacks.picker.lsp_symbols() end)
+vim.keymap.set("n", "gca", vim.lsp.buf.code_action)
 
+-- Close the last window if it's the explorer or a floating window
 vim.api.nvim_create_autocmd('QuitPre', {
     callback = function()
         local snacks_windows = {}
