@@ -140,7 +140,7 @@ require("lualine").setup {
                 end,
                 draw_empty = false,
             },
-            "lsp_status",
+            "filetype",
         },
         lualine_z = {
             {
