@@ -67,8 +67,12 @@ require("cokeline").setup {
             end,
         },
         {
-            text = function(buffer) return buffer.filename .. " " end,
-            bold = function(buffer) return buffer.is_focused end,
+            text = function(buffer)
+                return buffer.filename .. " "
+            end,
+            bold = function(buffer)
+                return buffer.is_focused
+            end,
         },
         {
             text = function(buffer)
@@ -151,8 +155,16 @@ require("lualine").setup {
     },
 }
 
-vim.api.nvim_create_autocmd("RecordingEnter", { callback = function() require("lualine").refresh() end })
-vim.api.nvim_create_autocmd("RecordingLeave", { callback = function() require("lualine").refresh() end })
+vim.api.nvim_create_autocmd("RecordingEnter", {
+    callback = function()
+        require("lualine").refresh()
+    end,
+})
+vim.api.nvim_create_autocmd("RecordingLeave", {
+    callback = function()
+        require("lualine").refresh()
+    end,
+})
 
 -- Noice
 vim.pack.add {
@@ -162,6 +174,11 @@ vim.pack.add {
 
 require("noice").setup {
     lsp = {
+        override = {
+            ["vim.lsp.util.convert_input_to_markdown_lines"] = true,
+            ["vim.lsp.util.stylize_markdown"] = true,
+            ["cmp.entry.get_documentation"] = true,
+        },
         hover = {
             enabled = true,
         },

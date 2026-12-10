@@ -13,6 +13,7 @@ vim.pack.add { gh "stevearc/conform.nvim" }
 
 require("conform").setup {
     formatters_by_ft = {
+        kotlin = { "ktlint" },
         lua = { "stylua" },
         rust = { "rustfmt" },
     },
@@ -22,7 +23,16 @@ require("conform").setup {
     },
     formatters = {
         stylua = {
-            prepend_args = { "--call-parentheses", "None" },
+            prepend_args = {
+                "--indent-type",
+                "Spaces",
+
+                "--indent-width",
+                "4",
+
+                "--call-parentheses",
+                "None",
+            },
         },
     },
 }
@@ -64,9 +74,7 @@ require("trouble").setup {
 
 vim.keymap.set("n", "<leader>d", "<cmd>Trouble diagnostics toggle<cr>")
 
--- ================ --
 -- Language servers --
--- ================ --
 
 vim.pack.add { gh "neovim/nvim-lspconfig" }
 

@@ -62,6 +62,7 @@ require("snacks").setup {
             enabled = false,
         },
     },
+    lazygit = {},
     notifier = {},
     picker = {
         toggles = {
@@ -88,6 +89,7 @@ vim.keymap.set("n", "<leader>fd", function() Snacks.picker.diagnostics() end)
 vim.keymap.set("n", "<leader>gs", function() Snacks.picker.git_status() end)
 vim.keymap.set("n", "<leader>gd", function() Snacks.picker.git_diff() end)
 vim.keymap.set("n", "<leader>gl", function() Snacks.picker.git_log() end)
+vim.keymap.set("n", "<leader>gg", function() Snacks.lazygit() end)
 vim.keymap.set("n", "gd", function() Snacks.picker.lsp_definitions() end)
 vim.keymap.set("n", "gD", function() Snacks.picker.lsp_declarations() end)
 vim.keymap.set("n", "gr", function() Snacks.picker.lsp_references() end)
