@@ -64,9 +64,9 @@ require("trouble").setup {
 
 vim.keymap.set("n", "<leader>d", "<cmd>Trouble diagnostics toggle<cr>")
 
--- =============================================================================
--- Language servers
--- =============================================================================
+-- ================ --
+-- Language servers --
+-- ================ --
 
 vim.pack.add { gh "neovim/nvim-lspconfig" }
 

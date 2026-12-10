@@ -127,6 +127,8 @@ require("lualine").setup {
         },
         lualine_c = {
             "filename",
+        },
+        lualine_x = {
             {
                 "macro",
                 fmt = function()
@@ -138,6 +140,7 @@ require("lualine").setup {
                 end,
                 draw_empty = false,
             },
+            "lsp_status",
         },
         lualine_z = {
             {
